@@ -16,8 +16,10 @@ Objetivos detallados y criterios de éxito: `wiki/objectives.md`.
 
 ## 1. Estado actual del proyecto
 
-- Fase: **F0 — diagnóstico y diseño**. El plan de acción espera aprobación del usuario.
-- Hasta que el usuario apruebe el plan **no** se implementan pipeline, scores, rankings ni dashboards.
+- Fase: **MVP implementado** (plan aprobado el 2026-12-13 en versión reducida de 4 fases: base,
+  métricas y scores, prueba incremental, reporte). Decisiones D01–D12 en `wiki/decisions/`.
+- Comandos: `uv run influencia verificar | registrar-lote <carpeta> | correr | informe | lint-wiki`.
+- Skills (Claude Code las carga solas): `.claude/skills/{ingerir-lote,ejecutar-corrida,mantener-wiki,perfilar-csv}`.
 - La fase vigente y las decisiones tomadas se registran en `wiki/log.md` y `wiki/decisions/`.
 
 ## 2. Estructura de carpetas
@@ -25,10 +27,13 @@ Objetivos detallados y criterios de éxito: `wiki/objectives.md`.
 | Ruta | Contenido | Quién escribe | ¿Versionado en git? |
 |---|---|---|---|
 | `data/raw/` | CSV fuente, **inmutables** (fuente de verdad) | Solo el usuario (o el agente al **añadir** un lote nuevo aprobado) | Sí |
-| `data/processed/` | Datos tipados, limpios y derivados; regenerables desde `raw` | Código en `src/` | Pendiente de decisión (por defecto no) |
+| `data/processed/` | Datos tipados, limpios y derivados (Parquet); regenerables desde `raw` | Código en `src/` | No (D09) |
 | `data/outputs/` | Resultados por corrida (`runs/<run_id>/`): scores, rankings, metadatos | Código en `src/` | Sí (son pequeños y auditables) |
-| `src/` | Código Python del pipeline | Agente | Sí |
-| `skills/` | Procedimientos reutilizables para agentes (`skills/<nombre>/SKILL.md`) | Agente | Sí |
+| `data/manifiesto_lotes.csv` | Registro de lotes: archivo, entidad, SHA-256, filas, estado | `influencia registrar-lote` | Sí (no es regenerable, D10) |
+| `config/` | Configuración versionada de métricas (`metricas_vN.yaml`) y candidatos (`candidatos_p1.yaml`) | Agente, con decisión registrada | Sí |
+| `src/influencia/` | Código Python del pipeline | Agente | Sí |
+| `tests/` | Pruebas con pytest (los lotes de prueba se crean en carpetas temporales, nunca en `raw`) | Agente | Sí |
+| `.claude/skills/` | Procedimientos reutilizables para agentes (`<nombre>/SKILL.md`) | Agente | Sí |
 | `reports/` | Informes generados por corrida | Código / agente | Sí |
 | `dashboards/` | Tableros o vistas | Código / agente | Sí |
 | `wiki/` | Base de conocimiento mantenida por el agente | Agente | Sí |
@@ -39,11 +44,13 @@ Objetivos detallados y criterios de éxito: `wiki/objectives.md`.
 1. **Nunca** modificar, renombrar, mover, eliminar, reordenar, re-codificar ni sobrescribir archivos de
    `data/raw/`. Esto incluye "arreglos" de formato, normalización de saltos de línea y conversiones.
 2. Leer `data/raw/` solo en modo lectura. Ningún script puede abrir un archivo de `raw` en modo escritura.
-   El código debe escribir **exclusivamente** en `data/processed/`, `data/outputs/`, `reports/` y `dashboards/`.
+   El código debe escribir **exclusivamente** en `data/processed/`, `data/outputs/`, `reports/`,
+   `dashboards/`, `wiki/` y el manifiesto `data/manifiesto_lotes.csv` (que solo se anexa).
 3. Toda limpieza, corrección o imputación ocurre en `data/processed/` y queda documentada (regla y conteo
    de filas afectadas).
-4. Antes de cada corrida, verificar las huellas SHA-256 registradas (`docs/data_dictionary.md` §1 y el
-   manifiesto de lotes cuando exista). Si una huella no coincide: **detenerse** y avisar al usuario.
+4. Antes de cada corrida se verifican las huellas SHA-256 del manifiesto (`data/manifiesto_lotes.csv`;
+   las de L0000 coinciden con `docs/data_dictionary.md` §1). Si una huella no coincide, la corrida se
+   **detiene** y hay que avisar al usuario.
 5. Los nuevos datos se **añaden** como un lote nuevo (ver §6); nunca reemplazan un archivo existente.
 6. Los problemas de calidad se marcan con banderas (`flag_*`) en `processed`; no se descartan filas en
    silencio. Cualquier exclusión debe estar justificada en `wiki/quality/` y contada en el reporte de la corrida.
@@ -68,23 +75,25 @@ Objetivos detallados y criterios de éxito: `wiki/objectives.md`.
 ## 5. Versionado de resultados
 
 1. Los resultados nunca se sobrescriben: cada corrida escribe en `data/outputs/runs/<run_id>/`, con
-   `run_id = <fecha_corte>_<AAAAMMDDTHHMMSS de ejecución>` (formato definitivo pendiente de aprobación).
+   `run_id = <fecha_corte>_<AAAAMMDDTHHMMSS de ejecución, UTC>` (D10). Una corrida se escribe en una
+   carpeta temporal y se renombra al final: si falla, no deja restos.
 2. La corrida vigente se indica con un puntero (`data/outputs/latest.json`), no copiando archivos.
 3. Cada corrida nueva incluye una comparación con la vigente anterior (altas/bajas en top-N, cambios de
    posición, correlación de rangos).
 4. Cambios de definición de métricas suben la versión de la configuración (`metricas_vX`) y se
    documentan en `wiki/decisions/` y `wiki/log.md`.
-5. Commits de git: solo cuando el usuario lo pida; mensajes descriptivos que mencionen `run_id` o lote.
+5. Commits de git: en una rama y con PR; mensajes descriptivos que mencionen `run_id` o lote.
 
 ## 6. Incorporación de nuevos datos (resumen operativo)
 
-1. Los CSV nuevos se colocan en una carpeta de lote nueva dentro de `data/raw/` (convención definitiva
-   pendiente de aprobación; propuesta: `data/raw/lotes/<AAAAMMDD>_<nn>/`). Los archivos del lote inicial
-   permanecen en `data/raw/` y se registran como lote `L0000`.
+1. Los CSV nuevos se colocan en una carpeta de lote nueva: `data/raw/lotes/<AAAAMMDD>_<nn>/`, con
+   archivos nombrados por entidad (D10). Los archivos del lote inicial permanecen en `data/raw/` y
+   están registrados como lote `L0000`.
 2. Se registra el lote (huella, filas, esquema, tipo de carga) antes de procesarlo; un archivo con
    huella ya registrada no se reprocesa.
-3. Se valida el contrato de esquema; si falla, el lote queda en cuarentena (`data/processed/_cuarentena/`)
-   y se informa al usuario.
+3. Se valida el contrato de esquema; si falla, el archivo queda `rechazado` en el manifiesto con su
+   motivo, no se procesa y se informa al usuario (cuarentena mínima; la carpeta aparte se pospuso, D07).
+   Fusión por entidad: ver D10.
 4. `processed` se reconstruye desde todos los lotes registrados; el histórico de corridas se conserva.
 5. Se actualiza la wiki (página del lote, calidad, log) y se documentan cambios en rankings.
 

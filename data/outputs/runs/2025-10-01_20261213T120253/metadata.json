@@ -1,0 +1,92 @@
+{
+  "run_id": "2025-10-01_20261213T120253",
+  "fecha_corte": "2025-10-01",
+  "configuracion": {
+    "archivo": "config/metricas_v2.yaml",
+    "version": "metricas_v2"
+  },
+  "lotes": [
+    "L0000"
+  ],
+  "entradas": [
+    {
+      "archivo": "data/raw/diccionario_datos.csv",
+      "sha256": "693b468c30fb941f03161a34d8cfdcc61091339f63d947477974eed6ce9fd772",
+      "filas": "7"
+    },
+    {
+      "archivo": "data/raw/usuarios.csv",
+      "sha256": "8fc432955f431ec31865049a4757116819bfc050b78bb2de6556642e59a5c737",
+      "filas": "650"
+    },
+    {
+      "archivo": "data/raw/relaciones.csv",
+      "sha256": "eb03d660d33bb02d2a9e6d71170fb102779af081ec8b3c17c7c166248eb654c8",
+      "filas": "8133"
+    },
+    {
+      "archivo": "data/raw/publicaciones.csv",
+      "sha256": "05014e6ce0ee24b0d1a3c57c7de1d7de7170f0b6615d582f1ae52b69a584da59",
+      "filas": "5200"
+    },
+    {
+      "archivo": "data/raw/interacciones.csv",
+      "sha256": "ae234e72572030017f2e85a08d9bee98089da78d59b76726d4cc4c7ce3fc0209",
+      "filas": "35810"
+    }
+  ],
+  "commit": "f9a4b61-modificado",
+  "python": "3.12.13",
+  "librerias": {
+    "pandas": "3.1.1",
+    "networkx": "3.7",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.4"
+  },
+  "conteos_staging": {
+    "usuarios": {
+      "filas_leidas": 650,
+      "duplicados_exactos": 0,
+      "conflictos": 0,
+      "filas_finales": 650
+    },
+    "relaciones": {
+      "filas_leidas": 8133,
+      "duplicados_exactos": 0,
+      "conflictos": 0,
+      "filas_finales": 8133,
+      "flag_previo_registro": 3687,
+      "huerfanos": 0,
+      "autoseguimientos": 0
+    },
+    "publicaciones": {
+      "filas_leidas": 5200,
+      "duplicados_exactos": 0,
+      "conflictos": 0,
+      "filas_finales": 5200,
+      "flag_previo_registro": 1098,
+      "huerfanos": 0
+    },
+    "interacciones": {
+      "filas_leidas": 35810,
+      "duplicados_exactos": 0,
+      "conflictos": 0,
+      "filas_finales": 35810,
+      "flag_previo_registro": 7359,
+      "huerfanos": 0,
+      "previas_a_publicacion": 0,
+      "autointeracciones": 0
+    }
+  },
+  "conteos_a_fecha_corte": {
+    "usuarios": 650,
+    "relaciones": 6560,
+    "publicaciones": 5200,
+    "interacciones": 35810
+  },
+  "publicaciones_censuradas": 0,
+  "validaciones_ok": true,
+  "huella_resultados": "381d2271472162e0585d64f217887cbe6d44a00f24975bd1ad5b2e62f578367c",
+  "comparada_con": null
+}

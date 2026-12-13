@@ -1,0 +1,8 @@
+escenario,solapamiento_top20,spearman
+seguidores +25%,0.95,0.9991
+seguidores −25%,0.95,0.9988
+pagerank +25%,0.95,0.9996
+pagerank −25%,0.95,0.9996
+alcance_mediano +25%,0.95,0.9983
+alcance_mediano −25%,0.95,0.9976
+con calidad_media 0.15 (Q09),0.9,0.9944

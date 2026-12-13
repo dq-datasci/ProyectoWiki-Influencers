@@ -1,0 +1,42 @@
+{
+  "desarrollo": {
+    "C0_linea_base": {
+      "2024-10-01": 0.3986,
+      "2025-04-01": 0.4063,
+      "media": 0.4024
+    },
+    "C1_metricas_v1": {
+      "2024-10-01": 0.2943,
+      "2025-04-01": 0.3175,
+      "media": 0.3059
+    },
+    "C2_v1_sin_tasa": {
+      "2024-10-01": 0.3354,
+      "2025-04-01": 0.3615,
+      "media": 0.3484
+    },
+    "C3_red_y_alcance": {
+      "2024-10-01": 0.4183,
+      "2025-04-01": 0.408,
+      "media": 0.4132
+    }
+  },
+  "ganador": "C3_red_y_alcance",
+  "pesos_ganador": {
+    "seguidores": 0.4,
+    "pagerank": 0.2,
+    "alcance_mediano": 0.4
+  },
+  "prueba_final": {
+    "candidato": "C3_red_y_alcance",
+    "spearman": 0.5232,
+    "precision_top20": 0.25,
+    "linea_base_spearman": 0.4951,
+    "linea_base_precision_top20": 0.2,
+    "aristas_futuras": 1573,
+    "diferencia_spearman_ic95": [
+      0.0018,
+      0.0537
+    ]
+  }
+}
