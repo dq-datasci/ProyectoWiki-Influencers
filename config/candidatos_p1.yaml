@@ -1,0 +1,27 @@
+# Candidatos para el score de P1, declarados ANTES de evaluar la prueba final (2026-12-13).
+# Se elige en desarrollo (dos ventanas anteriores a la fecha de corte) por Spearman medio contra los
+# seguidores ganados después de cada corte; el ganador se evalúa UNA sola vez en la prueba final
+# (corte 2025-10-01 → seguidores ganados hasta 2026-08-28). Ver wiki/decisions/D12.
+desarrollo:
+  - {corte: "2024-10-01", hasta: "2025-04-01"}
+  - {corte: "2025-04-01", hasta: "2025-10-01"}
+prueba_final: {corte: "2025-10-01"}
+
+candidatos:
+  C0_linea_base:
+    seguidores: 1.0
+  C1_metricas_v1:
+    pagerank: 0.25
+    audiencia_unica: 0.25
+    engagement_ponderado: 0.20
+    alcance_mediano: 0.15
+    tasa_engagement: 0.15
+  C2_v1_sin_tasa:
+    pagerank: 0.30
+    audiencia_unica: 0.25
+    engagement_ponderado: 0.20
+    alcance_mediano: 0.25
+  C3_red_y_alcance:
+    seguidores: 0.40
+    pagerank: 0.20
+    alcance_mediano: 0.40

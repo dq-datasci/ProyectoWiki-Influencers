@@ -1,8 +1,39 @@
 [project]
 name = "proyecto-wiki-influencers"
 version = "0.1.0"
-description = "U3-T3 Proyecto BI con asistencia AI: influenciadores y seguidores (LLM Wiki)"
+description = "BI de influencia y valor de seguidor: pipeline reproducible por lotes, corridas versionadas y LLM Wiki"
 requires-python = ">=3.12"
 dependencies = [
+    "networkx>=3.7",
     "pandas>=3.1.1",
+    "plotly>=7.2.0",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[project.scripts]
+influencia = "influencia.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # ruff format ya ajusta el código; quedan solo textos largos
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.build-backend]
+module-name = "influencia"

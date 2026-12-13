@@ -1,0 +1,41 @@
+{
+  "fuera_de_muestra_p1": {
+    "aristas_futuras": 1573,
+    "perfiles_que_ganan_seguidores": 534,
+    "spearman_score": 0.5232,
+    "spearman_linea_base_seguidores": 0.4951,
+    "precision_top20_score": 0.25,
+    "precision_top20_linea_base": 0.2,
+    "spearman_por_componente": {
+      "seguidores": 0.4951,
+      "pagerank": 0.4584,
+      "audiencia_unica": 0.3154,
+      "engagement_ponderado": 0.3112,
+      "alcance_mediano": 0.4478,
+      "tasa_engagement": -0.2328
+    }
+  },
+  "contraste_verificado": {
+    "verificados_en_poblacion": 0.2323,
+    "verificados_en_top20": 1.0,
+    "percentil_medio_verificados": 0.832,
+    "percentil_medio_no_verificados": 0.4005
+  },
+  "valor_por_cuenta": {
+    "cuentas": 20,
+    "seguidores_evaluados": 532,
+    "proporcion_media_seguidores_que_interactuan": 0.1667
+  },
+  "validaciones": {
+    "bloqueantes": {
+      "integridad_referencial": true,
+      "interacciones_previas_a_publicacion_cero": true,
+      "suma_grado_entrada_igual_aristas": true,
+      "engagement_recibido_igual_actividad_realizada": true,
+      "un_score_por_perfil": true,
+      "scores_en_0_1_sin_nulos": true,
+      "sin_datos_personales_en_salidas": true
+    },
+    "todas_ok": true
+  }
+}

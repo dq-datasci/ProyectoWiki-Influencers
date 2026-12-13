@@ -1,0 +1,91 @@
+{
+  "lote_valido": {
+    "aceptados": [
+      "data/raw/lotes/20251130_01/interacciones.csv",
+      "data/raw/lotes/20251130_01/publicaciones.csv",
+      "data/raw/lotes/20251130_01/relaciones.csv",
+      "data/raw/lotes/20251130_01/usuarios.csv"
+    ],
+    "rechazados": {}
+  },
+  "lote_roto": {
+    "aceptados": [],
+    "rechazados": {
+      "data/raw/lotes/20251130_02/interacciones.csv": [
+        "columnas ['interaccion_id', 'usuario_id', 'publicacion_id', 'fecha_interaccion'] ≠ contrato ['interaccion_id', 'usuario_id', 'publicacion_id', 'tipo_interaccion', 'fecha_interaccion']"
+      ]
+    }
+  },
+  "idempotencia": {
+    "ya_registrados_al_repetir": 4,
+    "manifiesto_sin_cambios": true
+  },
+  "conteos_staging": {
+    "usuarios": {
+      "filas_leidas": 652,
+      "duplicados_exactos": 0,
+      "conflictos": 1,
+      "filas_finales": 651
+    },
+    "relaciones": {
+      "filas_leidas": 8338,
+      "duplicados_exactos": 5,
+      "conflictos": 5,
+      "filas_finales": 8328,
+      "flag_previo_registro": 3719,
+      "huerfanos": 0,
+      "autoseguimientos": 0
+    },
+    "publicaciones": {
+      "filas_leidas": 5350,
+      "duplicados_exactos": 0,
+      "conflictos": 0,
+      "filas_finales": 5350,
+      "flag_previo_registro": 1115,
+      "huerfanos": 0
+    },
+    "interacciones": {
+      "filas_leidas": 37012,
+      "duplicados_exactos": 1,
+      "conflictos": 1,
+      "filas_finales": 37010,
+      "flag_previo_registro": 7442,
+      "huerfanos": 0,
+      "previas_a_publicacion": 0,
+      "autointeracciones": 0
+    }
+  },
+  "crudos_l0000_intactos": true,
+  "corrida_anterior_intacta": true,
+  "corrida_nueva": "2025-11-30_demo_incremental",
+  "vigente": true,
+  "validaciones_ok": true,
+  "comparacion": {
+    "corrida_anterior": "2025-10-01_20261213T120253",
+    "perfiles_comunes": 650,
+    "perfiles_nuevos": 1,
+    "altas_top20": [
+      "USR0445",
+      "USR0558"
+    ],
+    "bajas_top20": [
+      "USR0137",
+      "USR0157"
+    ],
+    "spearman_score": 0.9875,
+    "mayores_subidas": {
+      "USR0258": 216,
+      "USR0554": 202,
+      "USR0090": 200,
+      "USR0032": 196,
+      "USR0614": 161
+    },
+    "mayores_bajadas": {
+      "USR0620": -110,
+      "USR0583": -64,
+      "USR0408": -53,
+      "USR0580": -47,
+      "USR0175": -47
+    }
+  }
+}

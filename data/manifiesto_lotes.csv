@@ -1,0 +1,6 @@
+lote,archivo,entidad,sha256,filas,estado,motivo,registrado
+L0000,data/raw/diccionario_datos.csv,metadato,693b468c30fb941f03161a34d8cfdcc61091339f63d947477974eed6ce9fd772,7,aceptado,,2026-12-13
+L0000,data/raw/usuarios.csv,usuarios,8fc432955f431ec31865049a4757116819bfc050b78bb2de6556642e59a5c737,650,aceptado,,2026-12-13
+L0000,data/raw/relaciones.csv,relaciones,eb03d660d33bb02d2a9e6d71170fb102779af081ec8b3c17c7c166248eb654c8,8133,aceptado,,2026-12-13
+L0000,data/raw/publicaciones.csv,publicaciones,05014e6ce0ee24b0d1a3c57c7de1d7de7170f0b6615d582f1ae52b69a584da59,5200,aceptado,,2026-12-13
+L0000,data/raw/interacciones.csv,interacciones,ae234e72572030017f2e85a08d9bee98089da78d59b76726d4cc4c7ce3fc0209,35810,aceptado,,2026-12-13

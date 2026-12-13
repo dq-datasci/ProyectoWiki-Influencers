@@ -1,0 +1,11 @@
+escenario,solapamiento_top20,spearman
+actividad_ponderada +25%,0.9,0.9992
+actividad_ponderada −25%,1.0,0.9989
+diversidad_autores +25%,0.95,0.9994
+diversidad_autores −25%,0.95,0.9993
+reciprocidad_interaccion +25%,1.0,0.999
+reciprocidad_interaccion −25%,0.9,0.9988
+profundidad +25%,0.85,0.9987
+profundidad −25%,1.0,0.9985
+influencia_propia +25%,1.0,0.9986
+influencia_propia −25%,0.85,0.9986

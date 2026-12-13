@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Lint del código
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+      - name: Huellas de los crudos (se detiene si cambió un archivo registrado)
+        run: uv run influencia verificar
+      - name: Tests (contratos, determinismo, prueba incremental)
+        run: uv run pytest -q
+      - name: Lint de la wiki
+        run: uv run influencia lint-wiki

@@ -1,0 +1,42 @@
+# Configuración de métricas y scores (versión 1). Cambiar una definición sube la versión
+# (metricas_v2.yaml) y se documenta en wiki/decisions/ y wiki/log.md (AGENTS.md §5.4).
+version: metricas_v1
+
+fecha_corte: "2025-10-01"          # D01: última interacción; alinea contenido y grafo
+censura_dias: 14                   # D06: publicaciones más nuevas que esto no entran en tasas de engagement
+
+pesos_interaccion:                 # D04: punto de partida arbitrario; se publica su sensibilidad
+  Me_gusta: 1
+  Guardado: 2
+  Comentario: 3
+  Compartido: 4
+
+# P1 · Potencial de influencia. Cada componente se normaliza por percentil (0–1) y se combina.
+score_influencia:
+  pagerank: 0.25                   # I2 centralidad en la red de seguimiento
+  audiencia_unica: 0.25            # I6 personas distintas que interactúan con el autor
+  engagement_ponderado: 0.20       # I4 interacciones recibidas × peso
+  alcance_mediano: 0.15            # I3 mediana de impresiones por publicación
+  tasa_engagement: 0.15            # I5 interacciones / impresiones (sin publicaciones censuradas)
+  calidad_media: 0.0               # I8 opcional (variable simulada, Q09): solo en el análisis de sensibilidad
+
+# P2 · Valor global del seguidor (V1, D03).
+score_valor_seguidor:
+  actividad_ponderada: 0.30        # A1 interacciones realizadas × peso
+  diversidad_autores: 0.20         # A4 autores distintos con los que interactúa
+  reciprocidad_interaccion: 0.20   # R3 perfiles con los que la interacción es mutua
+  profundidad: 0.15                # A3 % de interacciones de mayor esfuerzo
+  influencia_propia: 0.15          # I2 PageRank propio (alcance de lo que amplifica)
+
+# V2 · Valor del seguidor para una cuenta concreta: análisis secundario (Q03: interacción escasa).
+valor_por_cuenta:
+  top_n_cuentas: 20
+  pesos:
+    interaccion_con_cuenta: 0.50
+    seguimiento_mutuo: 0.20
+    valor_global: 0.30
+
+validacion:
+  top_n: 20                        # tamaño del top para solapamientos
+  variacion_pesos: 0.25            # ±25 % por componente en el análisis de sensibilidad
+  verificado_solo_contraste: true  # D05: nunca entra en el score

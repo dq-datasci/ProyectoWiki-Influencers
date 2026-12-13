@@ -160,33 +160,8 @@ Hace falta una **fecha de corte** explícita (ver decisiones pendientes en el pl
 
 ## 5. Problemas de calidad y hallazgos
 
-Severidad: **Alta** = puede invalidar una métrica si no se trata; **Media** = sesga o limita la
-interpretación; **Baja** = cosmético o de documentación.
-
-| ID | Severidad | Hallazgo (observado) | Impacto | Tratamiento propuesto (pendiente de aprobación) |
-|---|---|---|---|---|
-| Q01 | Alta | Actividad anterior a `fecha_registro`: 3 687 seguimientos (45,3 %) involucran a un perfil aún no registrado; 1 098 publicaciones (21,1 %) anteriores al registro del autor; 7 359 interacciones (20,6 %) anteriores al registro del usuario; 361 perfiles (55,5 %) con alguna actividad previa a su alta. | `fecha_registro` no es fiable para antigüedad ni para validar eventos. | No descartar eventos. Marcar con `flag_previo_registro`; no usar `fecha_registro` en scores salvo decisión explícita. |
-| Q02 | Alta | Ventanas temporales desalineadas (sección 4). | Métricas de grafo y de contenido referidas a periodos distintos. | Definir `fecha_corte` y filtrar todo evento `<= fecha_corte` en cada corrida. |
-| Q03 | Alta | Las interacciones están casi desacopladas del grafo: 2,3 % de interacciones vienen de seguidores del autor; 9,5 % de aristas tienen alguna interacción. | "Seguidor activo con la cuenta que sigue" será una señal escasa. | Medir valor de seguidor con actividad global además de actividad dirigida; documentar la escasez. |
-| Q04 | Media | Reciprocidad de seguimiento baja: 106 pares mutuos; 472 perfiles (72,6 %) sin ningún mutuo. | Baja capacidad discriminante de la reciprocidad de seguimiento. | Complementar con reciprocidad de interacción (3 140 pares dirigidos recíprocos). |
-| Q05 | Media | `latitud`/`longitud` cubren todo el planeta dentro de cada país (p. ej. Argentina lat −89,5 → 88,2). | Coordenadas incoherentes con `pais`; no aptas para análisis geográfico. | Excluir de análisis; usar solo `pais`. |
-| Q06 | Media | Publicaciones `Historia` reciben interacciones hasta 14 días después (87 % a más de 1 día). Distribución de retraso idéntica en los 4 formatos. | Contradice la semántica efímera de una historia; sugiere generación sintética uniforme. | Tratar `Historia` como un formato más; registrar como supuesto. |
-| Q07 | Media | `verificado` es **ficticio** (oficial) y está muy asociado a la influencia: correlación 0,65 con seguidores; impresiones medias por publicación 873 (verificados) vs 349. Los 10 perfiles con más seguidores están verificados. | Riesgo de circularidad o de reforzar una etiqueta ficticia si entra al score. | Excluir del score; usarlo solo como variable de contraste/validación. |
-| Q08 | Media | `impresiones` es **simulada** y sin definición operativa (¿únicas o totales? ¿acumuladas a qué fecha?). Siempre ≥ nº de interacciones. | Tasas de engagement dependen de su definición. | Usar como alcance relativo; documentar supuesto "impresiones acumuladas totales a la fecha de extracción". |
-| Q09 | Media | `calidad_contenido` es **simulada**, de origen desconocido; correlación 0,61 entre calidad media del autor y nº de seguidores. | Puede ser una variable "oráculo" de la simulación. | Usar como componente separado y opcional; evaluar sensibilidad con y sin ella. |
-| Q10 | Baja | `diccionario_datos.csv` documenta 7 de 26 columnas; la descripción de `tipo_interaccion` usa "Me gusta" y el dato real `Me_gusta`. | Semántica inferida en 19 columnas. | Confirmar descripciones inferidas con el proveedor de datos. |
-| Q11 | Media | No hay eventos de "dejar de seguir" ni estado de la relación; no se sabe si `relaciones.csv` es una foto (snapshot) o un log acumulado. | Afecta cómo integrar nuevos lotes y medir crecimiento neto. | Pregunta abierta; por defecto tratar como snapshot acumulado sin bajas. |
-| Q12 | Baja | Sesgo de composición: Bolivia = 40,6 % de los perfiles. | Rankings agregados por país desbalanceados. | Reportar rankings también normalizados/por segmento. |
-| Q13 | Baja | 4 perfiles sin publicaciones y 118 publicaciones sin interacciones. | Ceros legítimos, no faltantes. | Mantener con valor 0 (no imputar). |
-| Q14 | Baja | 166 pares (usuario, publicación) con dos interacciones de tipo distinto. | Doble conteo si se cuentan "usuarios que interactúan" sin `nunique`. | Contar eventos y usuarios únicos por separado. |
-| Q15 | Media | Censura de borde: interacciones solo 0–14 días tras publicar; 117 publicaciones en los últimos 14 días del rango y meses finales parciales (2025-09, 2025-10). | Publicaciones recientes parecen peores de lo que son. | Excluir de métricas de engagement las publicaciones con menos de 14 días respecto a `fecha_corte`, o normalizar por ventana. |
-| Q16 | Baja | Campos de texto mezclan idiomas (`ocupacion`, `nombre` en inglés; categorías en español) y los nombres incluyen tratamientos/sufijos. | Solo presentación. | No normalizar; son atributos descriptivos. |
-| Q17 | Baja | Datos personales sintéticos (`nombre`, `organizacion`, coordenadas). | Si en el futuro llegan datos reales, aplican reglas de privacidad. | Minimizar PII en salidas: publicar `usuario_id`/`usuario`, no `nombre` ni coordenadas. |
-
-Comprobaciones superadas (sin incidencias): sin celdas vacías; sin filas duplicadas; claves primarias
-únicas; IDs con patrón consistente y contiguos; integridad referencial 100 %; fechas válidas y no
-futuras respecto al 2026-11-11; `calidad_contenido` dentro de [0,1]; `impresiones` > 0; sin
-auto-seguimientos ni auto-interacciones; ninguna interacción anterior a su publicación.
+Se movieron a [`wiki/quality/problemas.md`](../wiki/quality/problemas.md), que es la única fuente de
+verdad (con tratamiento y estado). Aquí no se duplican para que no se desincronicen.
 
 ---
 
